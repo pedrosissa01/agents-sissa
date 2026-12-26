@@ -1,0 +1,22 @@
+node_modules/
+.pnpm-store/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+storage/workspaces/*
+storage/artifacts/*
+storage/knowledge/*
+!storage/**/.gitkeep
+.claude/settings.local.json
+
+storage/claude-agents/
+
+storage/backups/*
+!storage/backups/.gitkeep
+
+storage/claude-skills/
+
+# Despejos de memória (podem conter segredos)
+core.[0-9]*

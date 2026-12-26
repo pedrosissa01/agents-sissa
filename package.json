@@ -1,0 +1,13 @@
+{
+  "name": "sissa-agents",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:web": "pnpm --filter @sissa/web dev",
+    "build": "pnpm -r --filter './apps/*' --filter './packages/*' run build",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test"
+  }
+}

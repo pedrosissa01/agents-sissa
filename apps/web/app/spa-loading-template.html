@@ -1,0 +1,10 @@
+<style>
+  .sa-boot { position: fixed; inset: 0; display: grid; place-items: center; background: #FBFAF6; }
+  @media (prefers-color-scheme: dark) { .sa-boot { background: #171717; } }
+  .sa-boot img { width: 40px; height: 40px; border-radius: 8px; animation: sa-pulse 1.4s ease-in-out infinite; }
+  @keyframes sa-pulse { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { .sa-boot img { animation: none; } }
+</style>
+<div class="sa-boot" role="status" aria-label="Carregando Sissa Agents">
+  <img src="/brand/favicon-512.png" alt="">
+</div>

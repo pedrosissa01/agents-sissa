@@ -1,0 +1,10 @@
+packages:
+  - apps/web
+  - apps/mcp-server
+  - apps/agent-runner
+  - packages/*
+
+# Dependências autorizadas a executar scripts de instalação (princípio do menor privilégio).
+allowBuilds:
+  esbuild: true
+  vue-demi: true

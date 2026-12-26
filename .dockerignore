@@ -1,0 +1,16 @@
+# Nunca enviar segredos, estado local ou dependências do host para o build.
+.git
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+apps/api/vendor
+apps/api/storage/logs/*
+apps/api/storage/framework/**/*
+apps/api/.phpunit.result.cache
+apps/api/.phpunit.cache
+apps/web/.nuxt
+apps/web/.output
+apps/web/test-results
+storage/
+**/core.[0-9]*

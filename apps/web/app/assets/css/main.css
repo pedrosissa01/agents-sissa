@@ -1,0 +1,87 @@
+/*
+ * Sissa Agents — Design tokens centralizados.
+ * Paleta oficial Sissa Studio. Para ajustar a marca, altere APENAS este arquivo.
+ * Documentação: docs/DESIGN-SYSTEM.md
+ */
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Tokens de marca (valores originais da paleta) */
+  --color-brand-terracota: #C97D60;
+  --color-brand-terracota-secondary: #D99A80;
+  --color-brand-terracota-light: #E4B39D;
+  --color-brand-offwhite: #F3F0E7;
+  --color-brand-graphite: #242120;
+  --color-brand-black: #171717;
+  --color-brand-white: #FFFFFF;
+
+  /* Escala terracota derivada (500 = cor principal da marca) */
+  --color-terracota-50: #FBF5F2;
+  --color-terracota-100: #F6E8E1;
+  --color-terracota-200: #EED2C5;
+  --color-terracota-300: #E4B39D;
+  --color-terracota-400: #D99A80;
+  --color-terracota-500: #C97D60;
+  --color-terracota-600: #B5654A;
+  --color-terracota-700: #96513D;
+  --color-terracota-800: #7A4436;
+  --color-terracota-900: #643A30;
+  --color-terracota-950: #361C17;
+
+  /* Neutros quentes (100 = off-white, 900 = grafite, 950 = preto) */
+  --color-sand-50: #FBFAF6;
+  --color-sand-100: #F3F0E7;
+  --color-sand-200: #E6E1D6;
+  --color-sand-300: #D2CBBE;
+  --color-sand-400: #A9A196;
+  --color-sand-500: #7F786F;
+  --color-sand-600: #5F5953;
+  --color-sand-700: #45403C;
+  --color-sand-800: #2E2A28;
+  --color-sand-900: #242120;
+  --color-sand-950: #171717;
+}
+
+:root {
+  --ui-radius: 0.375rem;
+  /* Contraste AA: texto/botões primários usam 600 no tema claro. */
+  --ui-primary: var(--ui-color-primary-600);
+  --ui-bg: var(--color-sand-50);
+  --ui-bg-muted: var(--color-sand-100);
+  --ui-bg-elevated: var(--color-sand-100);
+  --ui-bg-accented: var(--color-sand-200);
+  --ui-border: var(--color-sand-200);
+  --ui-border-muted: var(--color-sand-200);
+  --ui-border-accented: var(--color-sand-300);
+  /* Série de gráfico (validada: dataviz validate_palette, superfície clara). */
+  --chart-1: var(--color-terracota-600);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-bg: var(--color-sand-950);
+  --ui-bg-muted: #1D1B1A;
+  --ui-bg-elevated: var(--color-sand-900);
+  --ui-bg-accented: var(--color-sand-800);
+  --ui-border: #2A2725;
+  --ui-border-muted: #221F1E;
+  --ui-border-accented: var(--color-sand-700);
+  /* terracota-400 reprova no escuro (croma/luminosidade); 500 aprovado. */
+  --chart-1: var(--color-terracota-500);
+}
+
+html {
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
