@@ -14,14 +14,14 @@ class ProjectTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_seeder_creates_initial_projects_without_invented_details(): void
+    public function test_seeder_creates_initial_project_without_invented_details(): void
     {
         $org = Organization::factory()->create();
         (new ProjectSeeder)->seedFor($org);
         (new ProjectSeeder)->seedFor($org);
 
         $projects = Project::query()->where('organization_id', $org->id)->get();
-        $this->assertSame(['Sissa Studio'], $projects->pluck('name')->sort()->values()->all());
+        $this->assertSame([$org->name], $projects->pluck('name')->all());
         $this->assertTrue($projects->every(fn (Project $p) => $p->description === null && $p->instructions === null));
     }
 

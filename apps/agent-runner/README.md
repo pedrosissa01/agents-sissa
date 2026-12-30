@@ -1,4 +1,6 @@
 # apps/agent-runner
 
-Runner local opcional (Modo 2). **Fase 4**, condicionado à decisão do proprietário e às salvaguardas
-descritas em `docs/CLAUDE-INTEGRATION.md` §3. Ainda não implementado.
+Executor opcional de IA local: responde as mensagens dos agentes com um modelo servido por uma API
+compatível com a da OpenAI. Uso e limites em [docs/IA-LOCAL.md](../../docs/IA-LOCAL.md).
+
+Não executa o Claude Code nem usa credenciais da Anthropic.

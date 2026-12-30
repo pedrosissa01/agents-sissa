@@ -35,6 +35,8 @@ docker compose exec api php artisan sissa:claude-agents   # gera storage/claude-
 cp storage/claude-agents/*.md ~/.claude/agents/
 ```
 
+Com mais de uma organização, indique qual exportar com `--organization=<slug>`.
+
 ## Atendimento contínuo (plantão)
 
 O `/loop` do Claude Code **executa skills**, mas prompts MCP chegam a ele apenas como texto ("[MCP prompts] … reach Claude as plain text instead of executing" — code.claude.com/docs/en/scheduled-tasks.md). Por isso o plantão é uma skill:

@@ -7,11 +7,11 @@ const { data } = useSystemStatus()
 
 const items = computed(() => {
   const integrations = data.value?.integrations ?? []
-  return (['claude_mcp', 'agent_runner'] as const).map((key) => {
+  return (['claude_mcp', 'local_ai'] as const).map((key) => {
     const i = integrations.find(x => x.key === key)
     return {
       key,
-      label: key === 'claude_mcp' ? 'Claude' : 'Runner',
+      label: key === 'claude_mcp' ? 'Claude' : 'IA local',
       state: (i?.status ?? null) as IntegrationState | null,
       detail: i?.detail ?? 'Verificando…',
     }

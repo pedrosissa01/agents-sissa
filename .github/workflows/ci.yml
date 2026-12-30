@@ -72,9 +72,22 @@ jobs:
       - run: pnpm --filter @sissa/mcp-server test
       - run: pnpm --filter @sissa/mcp-server build
 
+  local-ai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @sissa/local-ai typecheck
+      - run: pnpm --filter @sissa/local-ai test
+
   images:
     runs-on: ubuntu-latest
-    needs: [api, web, mcp-server]
+    needs: [api, web, mcp-server, local-ai]
     steps:
       - uses: actions/checkout@v5
       - run: docker build -f infrastructure/docker/php/Dockerfile --target production -t sissa-agents-api:ci .

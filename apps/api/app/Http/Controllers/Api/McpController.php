@@ -147,7 +147,7 @@ class McpController extends Controller
 
         $reply = $this->conversations->replyAsAgent($model, trim($data['body']), (int) $this->mcp()->token->getKey());
         $this->activity->log('agent.replied', $this->mcp()->organizationId, ActorType::Agent, $model->agent_id, $reply->conversation, [
-            'via' => 'mcp', 'token' => $this->mcp()->token->name,
+            'via' => $this->mcp()->token->mcp_client ?? 'mcp', 'token' => $this->mcp()->token->name,
         ]);
 
         return response()->json(['data' => (new MessageResource($reply->load(['senderAgent', 'deliveries.agent'])))->resolve()], 201);

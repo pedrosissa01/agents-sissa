@@ -40,7 +40,11 @@ class ResolveMcpContext
         abort_unless($role->canManageOrganization(), 403, 'O dono do token não tem mais permissão para usar o MCP.');
 
         // Presença real: registrada somente após as validações acima.
-        $token->forceFill(['mcp_seen_at' => now()])->saveQuietly();
+        $client = (string) $request->header('X-Sissa-Client');
+        $token->forceFill([
+            'mcp_seen_at' => now(),
+            'mcp_client' => str_starts_with($client, 'local-ai:') ? mb_substr($client, 0, 120) : null,
+        ])->saveQuietly();
 
         $organization = Organization::query()->findOrFail($token->organization_id);
         app()->instance(CurrentOrganization::class, new CurrentOrganization($organization, $role));

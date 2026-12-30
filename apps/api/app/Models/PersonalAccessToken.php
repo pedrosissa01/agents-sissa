@@ -11,6 +11,7 @@ use Laravel\Sanctum\PersonalAccessToken as SanctumToken;
  * @property string|null $organization_id
  * @property array<int, string>|null $agent_ids null = todos os agentes da organização
  * @property Carbon|null $mcp_seen_at
+ * @property string|null $mcp_client "local-ai:<modelo>" ou null (cliente MCP)
  * @property string|null $tokenable_id
  */
 class PersonalAccessToken extends SanctumToken

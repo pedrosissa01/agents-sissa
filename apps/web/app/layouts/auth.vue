@@ -11,12 +11,12 @@
           Sua equipe digital, em um só lugar.
         </p>
         <p class="text-[var(--color-brand-terracota-light)]/90 text-sm leading-relaxed">
-          Central privada de agentes da Sissa Studio — tarefas, projetos, memória e
+          Central de agentes de IA — tarefas, projetos, memória e
           ferramentas MCP com aprovação humana para o que importa.
         </p>
       </div>
       <p class="text-xs text-[var(--color-brand-offwhite)]/50">
-        Uso interno · Sissa Studio
+        Criado por Sissa Studio
       </p>
     </aside>
     <main class="flex items-center justify-center p-6">

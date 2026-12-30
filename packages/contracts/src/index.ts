@@ -50,7 +50,7 @@ export interface ServiceCheck {
 export type IntegrationState = 'connected' | 'disconnected' | 'not_configured' | 'unavailable'
 
 export interface IntegrationStatus {
-  key: 'claude_mcp' | 'agent_runner' | 'anthropic_api'
+  key: 'claude_mcp' | 'local_ai' | 'anthropic_api'
   label: string
   status: IntegrationState
   detail: string

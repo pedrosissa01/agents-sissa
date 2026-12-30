@@ -8,3 +8,8 @@ packages:
 allowBuilds:
   esbuild: true
   vue-demi: true
+
+# Correções de segurança em dependências transitivas de build (remover quando o upstream atualizar).
+overrides:
+  tar: '>=8.0.2 <9'
+  'readdir-glob>minimatch': '^11.0.8'

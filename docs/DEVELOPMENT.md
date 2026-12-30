@@ -8,6 +8,8 @@
 
 ## Primeira execução
 
+O atalho é `./scripts/setup.sh`. Os passos manuais equivalentes:
+
 ```bash
 pnpm install                                   # dependências JS (host)
 cp apps/api/.env.example apps/api/.env

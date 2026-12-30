@@ -87,6 +87,7 @@ class SystemHealth
     {
         $hasApiKey = filled(config('services.anthropic.key'));
         $mcp = $organizationId ? app(McpPresence::class)->integrationStatus($organizationId) : null;
+        $local = $organizationId ? app(McpPresence::class)->localAiStatus($organizationId) : null;
 
         return [
             [
@@ -97,10 +98,10 @@ class SystemHealth
                 'available_from_phase' => null,
             ],
             [
-                'key' => 'agent_runner',
-                'label' => 'Runner local',
-                'status' => IntegrationState::NotConfigured->value,
-                'detail' => 'Não implementado por decisão: automação com a assinatura Max não é autorizada pelos termos vigentes.',
+                'key' => 'local_ai',
+                'label' => 'IA local',
+                'status' => $local['status'] ?? IntegrationState::NotConfigured->value,
+                'detail' => $local['detail'] ?? 'Opcional. Veja como ligar em Servidores MCP.',
                 'available_from_phase' => null,
             ],
             [

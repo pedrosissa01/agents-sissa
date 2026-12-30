@@ -50,7 +50,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         Entrar
       </h1>
       <p class="text-sm text-muted">
-        Acesso restrito à equipe Sissa Studio.
+        Acesso restrito a usuários autorizados.
       </p>
     </div>
 

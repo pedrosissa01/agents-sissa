@@ -17,7 +17,7 @@ const COLOR: Record<IntegrationState, 'success' | 'error' | 'neutral'> = {
 }
 const ICON: Record<string, string> = {
   claude_mcp: 'i-lucide-plug',
-  agent_runner: 'i-lucide-cpu',
+  local_ai: 'i-lucide-cpu',
   anthropic_api: 'i-lucide-key-round',
 }
 </script>

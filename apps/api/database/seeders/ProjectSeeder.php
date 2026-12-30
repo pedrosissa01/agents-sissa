@@ -7,15 +7,11 @@ use App\Models\Project;
 use Illuminate\Database\Seeder;
 
 /**
- * Projeto inicial. Apenas o nome: descrição, stack e instruções são preenchidas
- * pelo proprietário (não inventamos informações sobre produtos reais).
+ * Projeto inicial, com o nome da própria organização. Descrição, stack e instruções
+ * são preenchidas pelo proprietário (não inventamos informações).
  */
 class ProjectSeeder extends Seeder
 {
-    private const PROJECTS = [
-        ['slug' => 'sissa-studio', 'name' => 'Sissa Studio', 'color' => '#C97D60'],
-    ];
-
     public function run(): void
     {
         Organization::query()->each(fn (Organization $org) => $this->seedFor($org));
@@ -23,11 +19,9 @@ class ProjectSeeder extends Seeder
 
     public function seedFor(Organization $organization): void
     {
-        foreach (self::PROJECTS as $data) {
-            Project::withTrashed()->firstOrCreate(
-                ['organization_id' => $organization->getKey(), 'slug' => $data['slug']],
-                ['name' => $data['name'], 'color' => $data['color'], 'key' => Project::generateKey($organization->getKey(), $data['name'])],
-            );
-        }
+        Project::withTrashed()->firstOrCreate(
+            ['organization_id' => $organization->getKey(), 'slug' => $organization->slug],
+            ['name' => $organization->name, 'color' => '#C97D60', 'key' => Project::generateKey($organization->getKey(), $organization->name)],
+        );
     }
 }

@@ -1,15 +1,16 @@
 <script setup lang="ts">
 /**
  * Aviso honesto sobre quem responde: os agentes só respondem quando há uma sessão
- * do Claude Code conectada via MCP processando a fila (Modo 1).
+ * do Claude Code (Modo 1) ou o executor de IA local processando a fila.
  */
 const { data: status } = useSystemStatus()
-const mcp = computed(() => status.value?.integrations.find(i => i.key === 'claude_mcp'))
+const idle = computed(() => status.value !== undefined && status.value !== null
+  && !status.value.integrations.some(i => ['claude_mcp', 'local_ai'].includes(i.key) && i.status === 'connected'))
 </script>
 
 <template>
   <div
-    v-if="mcp && mcp.status !== 'connected'"
+    v-if="idle"
     class="flex items-start gap-2 border-t border-default bg-warning/8 px-4 py-2 text-xs text-muted"
     role="note"
   >
@@ -18,12 +19,12 @@ const mcp = computed(() => status.value?.integrations.find(i => i.key === 'claud
       class="size-4 shrink-0 text-warning mt-px"
     />
     <p>
-      <span class="font-medium text-default">Nenhuma sessão do Claude Code ativa.</span>
-      Suas mensagens ficam na fila e são respondidas quando o Claude Code estiver conectado e você pedir para atender as mensagens.
+      <span class="font-medium text-default">Nenhum executor de IA ativo.</span>
+      Suas mensagens ficam na fila até o Claude Code atendê-las ou a IA local ser ligada.
       <NuxtLink
         to="/mcp"
         class="font-medium text-primary hover:underline"
-      >Conectar Claude Code</NuxtLink>
+      >Ver como conectar</NuxtLink>
     </p>
   </div>
 </template>

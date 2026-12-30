@@ -12,6 +12,9 @@
 | **2 — Runner local** | Processo na máquina do proprietário que invoca `claude -p` (headless) com o login do próprio proprietário. | Assinatura Max do usuário | **Zona cinzenta** (ver §3). Defensável para uso pessoal, local e de baixo volume; não explicitamente autorizado para loops não supervisionados. | **Fase 4, desligado por padrão**, opt-in explícito do proprietário, com salvaguardas. Requer confirmação do proprietário antes da implementação. |
 | **3 — API oficial** | Chamadas à API da Anthropic com `ANTHROPIC_API_KEY` (cobrança separada). | Créditos de API | Explicitamente endossado para produtos/serviços | **Fase 4**, via camada de provedores. Nunca usado como fallback automático. |
 
+Além dos modos com Claude, há o executor opcional de **IA local** (`apps/agent-runner`), que não usa
+serviços da Anthropic: ver [IA-LOCAL](IA-LOCAL.md).
+
 **Regras invioláveis implementadas/planejadas:**
 
 1. Nunca extrair, armazenar, transmitir ou intermediar tokens OAuth/sessão do claude.ai.

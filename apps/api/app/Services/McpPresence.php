@@ -11,9 +11,10 @@ use App\Models\OrganizationMember;
 use App\Models\PersonalAccessToken;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
- * Presença real da integração Claude Code (Modo 1): baseada no último uso dos
+ * Presença real dos executores (Claude Code ou IA local): baseada no último uso dos
  * tokens MCP. Nenhum status é inventado — sem uso recente, agentes ficam offline.
  */
 class McpPresence
@@ -37,7 +38,7 @@ class McpPresence
     /** @return array{status: string, detail: string, last_used_at: string|null} */
     public function integrationStatus(string $organizationId): array
     {
-        $tokens = $this->tokens($organizationId)->get(['id', 'mcp_seen_at']);
+        $tokens = $this->tokens($organizationId)->whereNull('mcp_client')->get(['id', 'mcp_seen_at']);
         $last = $tokens->max('mcp_seen_at');
 
         if ($tokens->isEmpty()) {
@@ -52,6 +53,25 @@ class McpPresence
             'status' => 'disconnected',
             'detail' => $last ? 'Sem atividade desde '.$last->diffForHumans().'.' : 'Token criado, mas ainda não utilizado.',
             'last_used_at' => $last?->toIso8601String(),
+        ];
+    }
+
+    /** @return array{status: string, detail: string, last_used_at: string|null} */
+    public function localAiStatus(string $organizationId): array
+    {
+        $token = $this->tokens($organizationId)->whereNotNull('mcp_client')->orderByDesc('mcp_seen_at')->first();
+
+        if (! $token) {
+            return ['status' => 'not_configured', 'detail' => 'Opcional. Veja como ligar em Servidores MCP.', 'last_used_at' => null];
+        }
+
+        $model = Str::after((string) $token->mcp_client, 'local-ai:');
+        $active = $token->mcp_seen_at?->gt(now()->subMinutes(self::ACTIVE_WINDOW_MINUTES)) ?? false;
+
+        return [
+            'status' => $active ? 'connected' : 'disconnected',
+            'detail' => $active ? "Executor ativo com o modelo {$model}." : "Executor parado (último modelo: {$model}).",
+            'last_used_at' => $token->mcp_seen_at?->toIso8601String(),
         ];
     }
 

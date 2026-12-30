@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
  * agentes do banco (fonte da verdade). Copie os arquivos para ~/.claude/agents
  * ou para o .claude/agents de um projeto.
  */
-#[Signature('sissa:claude-agents {--organization=sissa-studio : slug da organização} {--path= : diretório de saída (padrão: storage/claude-agents na raiz do monorepo)}')]
+#[Signature('sissa:claude-agents {--organization= : slug da organização (opcional se houver apenas uma)} {--path= : diretório de saída (padrão: storage/claude-agents na raiz do monorepo)}')]
 #[Description('Exporta os agentes como subagentes do Claude Code.')]
 class ExportClaudeAgentsCommand extends Command
 {
@@ -29,9 +29,12 @@ class ExportClaudeAgentsCommand extends Command
 
     public function handle(): int
     {
-        $organization = Organization::query()->where('slug', $this->option('organization'))->first();
+        $organization = $this->resolveOrganization();
         if (! $organization) {
-            $this->components->error('Organização não encontrada.');
+            $slugs = Organization::query()->orderBy('slug')->pluck('slug')->implode(', ');
+            $this->components->error($slugs === ''
+                ? 'Nenhuma organização: rode `php artisan sissa:create-owner` primeiro.'
+                : "Organização não encontrada. Use --organization= com um destes: {$slugs}");
 
             return self::FAILURE;
         }
@@ -41,7 +44,7 @@ class ExportClaudeAgentsCommand extends Command
 
         $agents = Agent::query()->where('organization_id', $organization->getKey())->with('currentVersion')->orderBy('created_at')->get();
         foreach ($agents as $agent) {
-            File::put("{$path}/sissa-{$agent->slug}.md", $this->render($agent));
+            File::put("{$path}/sissa-{$agent->slug}.md", $this->render($agent, $organization));
         }
 
         // Skill do plantão: o /loop do Claude Code executa skills (prompts MCP chegam só como texto).
@@ -56,6 +59,18 @@ class ExportClaudeAgentsCommand extends Command
         $this->line('  No Claude Code: /loop 1m /sissa-plantao');
 
         return self::SUCCESS;
+    }
+
+    private function resolveOrganization(): ?Organization
+    {
+        $slug = $this->option('organization');
+        if ($slug) {
+            return Organization::query()->where('slug', $slug)->first();
+        }
+
+        return Organization::query()->count() === 1
+            ? Organization::query()->first()
+            : Organization::query()->where('slug', 'sissa-studio')->first();
     }
 
     private function plantaoSkill(): string
@@ -86,9 +101,9 @@ class ExportClaudeAgentsCommand extends Command
         MD;
     }
 
-    private function render(Agent $agent): string
+    private function render(Agent $agent, Organization $organization): string
     {
-        $description = Str::of("{$agent->name} ({$agent->role_title}) da Sissa Studio. {$agent->description} Use para redigir respostas e executar trabalho no personagem de {$agent->name}.")
+        $description = Str::of("{$agent->name} ({$agent->role_title}) da {$organization->name}. {$agent->description} Use para redigir respostas e executar trabalho no personagem de {$agent->name}.")
             ->replace(["\n", '"'], [' ', "'"])->limit(900);
         $prompt = trim((string) $agent->currentVersion?->system_prompt);
         $instructions = trim((string) $agent->currentVersion?->instructions);

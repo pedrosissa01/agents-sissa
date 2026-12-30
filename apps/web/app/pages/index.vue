@@ -56,7 +56,7 @@ const greeting = computed(() => {
             Minha equipe
           </h2>
           <p class="text-xs text-muted">
-            Status real: agentes ficam disponíveis enquanto uma sessão do Claude Code está conectada via MCP.
+            Status real: agentes ficam disponíveis enquanto o Claude Code ou a IA local estão conectados.
           </p>
         </div>
         <UButton

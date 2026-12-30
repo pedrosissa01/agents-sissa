@@ -9,6 +9,7 @@ const { data: status, refresh: refreshStatus } = useSystemStatus()
 const { data: agents } = useAgents()
 
 const mcp = computed(() => status.value?.integrations.find(i => i.key === 'claude_mcp'))
+const localAi = computed(() => status.value?.integrations.find(i => i.key === 'local_ai'))
 const endpoint = computed(() => import.meta.client ? `${location.origin}/mcp` : '/mcp')
 
 const { data: tokens, status: tokensStatus, refresh } = useAsyncData('mcp-tokens', () =>
@@ -194,6 +195,44 @@ mkdir -p ~/.claude/skills && cp -r storage/claude-skills/sissa-plantao ~/.claude
           <li>O <code class="font-mono">/loop</code> não executa prompts MCP (como <code class="font-mono">/mcp__sissa-agents__plantao</code>) — por isso a skill.</li>
           <li>Respostas sem nenhum Claude Code aberto exigiriam a API paga da Anthropic (Modo 3), não ativada.</li>
         </ul>
+      </div>
+    </UCard>
+
+    <UCard>
+      <template #header>
+        <div class="flex items-center gap-2">
+          <UIcon
+            name="i-lucide-cpu"
+            class="size-4 text-primary"
+          />
+          <h2 class="text-sm font-semibold text-highlighted">
+            IA local (opcional)
+          </h2>
+          <UBadge
+            v-if="localAi"
+            class="ml-auto"
+            :color="STATUS_COLOR[localAi.status]"
+            variant="subtle"
+            :label="STATUS_LABEL[localAi.status]"
+          />
+        </div>
+      </template>
+      <div class="space-y-3 text-sm">
+        <p class="text-muted">
+          Responda as conversas com um modelo rodando na sua máquina (Ollama, LM Studio, llama.cpp).
+          {{ localAi?.detail }}
+        </p>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>Crie um token em <strong>Conectar Claude Code</strong>, escolhendo os agentes que a IA local vai atender.</li>
+          <li>Copie <code class="font-mono text-xs">apps/agent-runner/.env.example</code> para <code class="font-mono text-xs">.env</code> e preencha o token e o modelo.</li>
+          <li>
+            Ligue o executor:
+            <pre class="mt-1 overflow-x-auto rounded-lg bg-elevated p-3 font-mono text-xs ring-1 ring-default">pnpm --filter @sissa/local-ai start</pre>
+          </li>
+        </ol>
+        <p class="text-xs text-muted">
+          A IA local só responde mensagens: não usa ferramentas, não executa tarefas e não planeja comandos. Guia em docs/IA-LOCAL.md.
+        </p>
       </div>
     </UCard>
 
